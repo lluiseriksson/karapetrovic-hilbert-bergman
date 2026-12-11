@@ -1,0 +1,8 @@
+name = "karapetrovic_hilbert_bergman"
+version = "1.0.0"
+
+[[lean_lib]]
+name = "KarapetrovicHilbertBergman"
+
+[[lean_lib]]
+name = "AuditAxioms"

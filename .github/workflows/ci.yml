@@ -1,0 +1,38 @@
+name: Dual-Layer Verification (Pure-Init Lean 4.36.0 + AST-Audited Zero-Float Exact-Q)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-exact-q:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: pip install pytest
+      - name: Run AST-audited zero-float exact-Q certification suite
+        working-directory: python
+        run: pytest -v -s test_m19_cert.py
+
+  lean-4-36-0:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan & Lean 4.36.0
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Build and audit all 31 pure-Init Lean 4.36.0 theorems
+        working-directory: lean
+        run: |
+          lake build KarapetrovicHilbertBergman AuditAxioms 2>&1 | tee audit.log
+          if grep -E "sorryAx|ofReduceBool|trustCompiler" audit.log; then
+            echo "ERROR: Forbidden axiom detected!"
+            exit 1
+          fi
