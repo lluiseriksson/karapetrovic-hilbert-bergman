@@ -141,7 +141,7 @@ and $\delta_0(\alpha) := \frac{(\alpha+2)\varepsilon_0(\alpha)}{1 - \varepsilon_
 \begin{theorem}[Hardy-Monotonicity Abel-Tail Criterion and Complete All-$p$ Resolution on {$[0,5]$}]\label{thm:2}
 \begin{enumerate}[label=(\alph*),leftmargin=2em]
 \item \emph{(Abel-tail sufficiency).} Let $\alpha \ge 0$ and $p > \alpha + 2$. If $\Psi_{p,\alpha}(s) \le 0$ for all $s \in [0,1]$, then $\|\Hcal\|_{A^p_\alpha \to A^p_\alpha} = T(\theta)$.
-\item \emph{(Complete resolution on $[0,5]$).} For every $\alpha \in [0,5]$ and every $p > \alpha + 2$, we have $\Psi_{p,\alpha}(s) \le 0$ for all $s \in [0,1]$, and therefore
+\item \emph{(Complete resolution on $[0,5]$).} For every $\alpha \in [0,5]$ and every $p > \alpha + 2$, $\Psi_{p,\alpha}(s) \le 0$ for all $s \in [0,1]$, and hence
 \[
 \|\Hcal\|_{A^p_\alpha \to A^p_\alpha} = \frac{\pi}{\sin\!\left(\frac{(\alpha+2)\pi}{p}\right)} \qquad \text{for all } \alpha \in [0,5] \text{ and all } p > \alpha + 2.
 \]
@@ -195,10 +195,11 @@ By Minkowski's integral inequality, $\|\Hcal f\|_{A^p_\alpha} \le \int_0^1 \|T_t
 \left|\frac{dz}{dw}\right|^2 = \frac{t^2}{(1-t)^2|w|^4}, \qquad |1 - (1-t)z|^{-p} = \frac{|w|^p}{t^p},
 \]
 and exact radial weight factor
-\[
-1 - |z|^2 = 1 - \left|\frac{w - t}{(1-t)w}\right|^2 = \frac{(1-t)^2 |w|^2 - (|w|^2 - 2t\,\mathrm{Re}\,w + t^2)}{(1-t)^2 |w|^2}
-= \frac{t}{(1-t)^2 |w|^2}\Big(2\,\mathrm{Re}\,w - t - (2-t)|w|^2\Big).
-\]
+\begin{align*}
+1 - |z|^2 &= 1 - \left|\frac{w - t}{(1-t)w}\right|^2
+= \frac{(1-t)^2 |w|^2 - (|w|^2 - 2t\,\mathrm{Re}\,w + t^2)}{(1-t)^2 |w|^2} \\
+&= \frac{t}{(1-t)^2 |w|^2}\Big(2\,\mathrm{Re}\,w - t - (2-t)|w|^2\Big).
+\end{align*}
 Since $\mathrm{Re}\,w \le |w|$ for all $w \in D_t$ and $\alpha \ge 0$, maximizing $\mathrm{Re}\,w$ at $|w| = r \in (\frac{t}{2-t}, 1)$ yields the sharp radial majorant
 \begin{align}
 1 - |z|^2 &\le \frac{t}{(1-t)^2 r^2}\big(2r - t - (2-t)r^2\big)
@@ -279,7 +280,11 @@ Applying Lemma~\ref{lem:re} with $x = \frac{1-r}{2r}w$ inside \eqref{eq:G-I} and
 \begin{equation}\label{eq:Gk-bound}
 G_{p,\alpha}(r) \le \frac{2^\alpha r^{p-4-\alpha}}{(1+r)^\alpha}\,I_k\big(c_k(r)\big), \qquad I_k(c) := \int_0^\infty \frac{w^{\theta-1}}{(1+w)(1+cw)^k}\,dw.
 \end{equation}
-The partial-fraction identity $\frac{1}{(1+w)(1+cw)^k} = \frac{1}{1-c}\Big(\frac{1}{(1+w)(1+cw)^{k-1}} - \frac{c}{(1+cw)^k}\Big)$ (Lean~4: \texttt{partial\_fraction\_recurrence}) evaluates every $I_k(c)$ in elementary closed form via Euler's reflection integral $\int_0^\infty \frac{w^{\theta-1}}{(1+cw)^m}\,dw = c^{-\theta}\binom{m-1-\theta}{m-1}T(\theta)$. In particular, at $k = 1$ with $c = c(r) = \alpha\frac{1-r}{2r}$,
+The partial-fraction identity
+\[
+\frac{1}{(1+w)(1+cw)^k} = \frac{1}{1-c}\left(\frac{1}{(1+w)(1+cw)^{k-1}} - \frac{c}{(1+cw)^k}\right)
+\]
+(Lean~4: \texttt{partial\_fraction\_recurrence}) evaluates every $I_k(c)$ in elementary closed form via Euler's reflection integral $\int_0^\infty \frac{w^{\theta-1}}{(1+cw)^m}\,dw = c^{-\theta}\binom{m-1-\theta}{m-1}T(\theta)$. In particular, at $k = 1$ with $c = c(r) = \alpha\frac{1-r}{2r}$,
 \begin{equation}\label{eq:I1}
 I_1(c) = \frac{1}{1-c}\left(\int_0^\infty \frac{w^{\theta-1}}{1+w}\,dw - c\int_0^\infty \frac{w^{\theta-1}}{1+cw}\,dw\right) = T(\theta)\,\frac{1 - c^{1-\theta}}{1 - c}
 \end{equation}
@@ -334,7 +339,11 @@ L(1-y) \le \widetilde{\phi}(y) := \delta y - A y^2 - \theta\ln\!\left(\frac{\alp
 \]
 \emph{Branch 1:} If $\delta^2 \le 8A\theta$, then $-2Ay^2 + \delta y - \theta \le 0$ for all $y > 0$, so $\widetilde{\phi}'(y) < 0$ on $[y_e, 1)$ and $\widetilde{\phi}(y) \le \widetilde{\phi}(y_e) = \delta y_e - Ay_e^2 - \theta \le \frac{2e\delta}{\alpha} - \theta \le 0$.
 
-\emph{Branch 2:} If $\delta^2 > 8A\theta$, write $\phi(y) := \delta y - A y^2 - \theta\ln(\frac{\alpha y}{2}) \ge \widetilde{\phi}(y)$ (since $\ln(1-y) < 0$). Because $\phi'(y) = \frac{-2Ay^2 + \delta y - \theta}{y}$ vanishes at $y_\pm = \frac{\delta \pm \sqrt{\delta^2 - 8A\theta}}{4A}$, $\phi$ achieves its maximum on $[y_e, 1)$ either at $y_e$ (where $\widetilde{\phi}(y_e) \le 0$ already) or at the unique local maximum $y_+ \in (\frac{\delta}{4A}, \frac{\delta}{2A})$. At $y_+$, completing the square gives $\delta y_+ - Ay_+^2 \le \frac{\delta^2}{4A}$ (Lean~4: \texttt{peak\_quadratic\_upper\_bound}) and $\frac{\alpha y_+}{2} \ge \frac{\alpha\delta}{8A} = \frac{\alpha\delta}{\alpha - 4\delta} > \delta$. Thus $L(r) \le 0$ for all $r \in (0,1)$ whenever
+\emph{Branch 2:} If $\delta^2 > 8A\theta$, write $\phi(y) := \delta y - A y^2 - \theta\ln(\frac{\alpha y}{2})$, so that $\widetilde{\phi}(y) = \phi(y) + \theta\ln(1-y) < \phi(y)$ on $(0,1)$ and $\lim_{y \to 1^-} \widetilde{\phi}(y) = -\infty$. Because $\widetilde{\phi}(y_e) \le \frac{2e\delta}{\alpha} - \theta \le 0$, the supremum $\sup_{y \in [y_e, 1)} \widetilde{\phi}(y)$ is either $\le 0$ (attained at $y_e$) or attained at an interior critical point $y_* \in (y_e, 1)$ where $\widetilde{\phi}'(y_*) = 0$. At any such $y_*$, we have
+\[
+\phi'(y_*) = \delta - 2Ay_* - \frac{\theta}{y_*} > \delta - 2Ay_* - \frac{\theta}{y_*(1-y_*)} = \widetilde{\phi}'(y_*) = 0.
+\]
+Since $\phi'(y) = \frac{-2Ay^2 + \delta y - \theta}{y}$ is positive precisely on the open interval $(y_-, y_+)$ between its roots $y_\pm = \frac{\delta \pm \sqrt{\delta^2 - 8A\theta}}{4A}$, every interior critical point $y_*$ of $\widetilde{\phi}$ lies in $(y_-, y_+)$, where $\phi$ is strictly increasing; hence $\widetilde{\phi}(y_*) < \phi(y_*) < \phi(y_+)$. At $y_+$, completing the square gives $\delta y_+ - Ay_+^2 \le \frac{\delta^2}{4A}$ (Lean~4: \texttt{peak\_quadratic\_upper\_bound}) and $\frac{\alpha y_+}{2} \ge \frac{\alpha\delta}{8A} = \frac{\alpha\delta}{\alpha - 4\delta} > \delta$. Thus $L(r) \le 0$ for all $r \in (0,1)$ whenever
 \begin{equation}\label{eq:master}
 \delta y_+ - A y_+^2 - \theta\ln\!\left(\frac{\alpha y_+}{2}\right) \le 0,
 \qquad\text{and in particular whenever}\qquad
@@ -343,74 +352,85 @@ L(1-y) \le \widetilde{\phi}(y) := \delta y - A y^2 - \theta\ln\!\left(\frac{\alp
 \end{itemize}
 
 \smallskip
-\noindent\textbf{Verification of (ii): $\alpha \ge 11$ and $\delta = \frac{1}{4}\sqrt{\alpha\ln(\alpha+e)}$.}
-Note that for $p = \frac{3}{2}\alpha + 4 - \delta$ we may assume $\delta = \frac{1}{4}\sqrt{\alpha\ln(\alpha+e)}$ (larger $p$ only decreases $L(r)$ in \eqref{eq:Ldef}, or follows by reducing $\delta$). Since $u \mapsto \frac{\ln(u+e)}{u}$ is strictly decreasing on $[11,\infty)$ (derivative $\frac{u/(u+e) - \ln(u+e)}{u^2} < 0$), for all $\alpha \ge 11$:
-\[
-\frac{2e\delta}{\alpha} = \frac{e}{2}\sqrt{\frac{\ln(\alpha+e)}{\alpha}} \le \frac{e}{2}\sqrt{\frac{\ln(11+e)}{11}} < 0.6634 < \frac{2}{3} < \theta,
-\]
-where $\theta = \frac{\alpha+2}{\frac{3}{2}\alpha + 4 - \delta} > \frac{2}{3}$ holds because $3(\alpha+2) - 2(\frac{3}{2}\alpha + 4 - \delta) = 2\delta - 2 > 0$ (at $\alpha = 11$, $\delta > 1.34$). Now check the two branches:
+\noindent\textbf{Verification of (ii): $\alpha \ge 11$ and $0 < \delta \le \delta_{\max}(\alpha) := \frac{1}{4}\sqrt{\alpha\ln(\alpha+e)}$.}
+Note that for $p \ge \frac{3}{2}\alpha + 4$ ($\delta \le 0$) Case~(i) already applies. For $0 < \delta \le \delta_{\max}(\alpha)$, we verify the Master Criterion directly for \emph{every} such $\delta$ (without assuming monotonicity of $f_\theta$ in $\theta$):
 \begin{itemize}[leftmargin=1.6em]
-\item If $\alpha \in [11, 180]$, then $\frac{\delta^2}{8A\theta} = \frac{\frac{1}{16}\alpha\ln(\alpha+e)}{(\alpha - 4\delta)\theta} \le \frac{\frac{1}{16}\ln(\alpha+e)}{(1 - \sqrt{\ln(\alpha+e)/\alpha})\cdot \frac{2}{3}}$. Because $\ln(\alpha+e) \le \ln(183) < 5.21$, while $\frac{32}{3}(1 - \sqrt{\ln(\alpha+e)/\alpha}) \ge \frac{32}{3}(1 - \sqrt{\ln(13.72)/11}) > 5.45 > 5.21$, we have $\delta^2 \le 8A\theta$ throughout $[11, 180]$. Hence Branch~1 closes the entire interval $\alpha \in [11, 180]$ simultaneously.
-\item If $\alpha > 180$, then $\sqrt{\frac{\ln(\alpha+e)}{\alpha}} < \sqrt{\frac{\ln(183)}{180}} < 0.171$, so $\frac{\delta^2}{\frac{\alpha}{2} - 2\delta} = \frac{\frac{1}{8}\ln(\alpha+e)}{1 - \sqrt{\ln(\alpha+e)/\alpha}} < 0.151\ln(\alpha+e)$. Meanwhile $\theta > \frac{2}{3}$ and $\ln\delta = \frac{1}{2}\ln\alpha + \frac{1}{2}\ln\ln(\alpha+e) - \ln 4 \ge \frac{1}{2}\ln\alpha + \frac{1}{2}\ln(5.2) - \ln 4 > \frac{1}{2}\ln\alpha - 0.57$, so $\theta\ln\delta > \frac{1}{3}\ln\alpha - 0.38$. Since $\ln(\alpha+e) < \ln\alpha + 0.02$ for $\alpha > 180$,
+\item \emph{Subcase $0 < \delta \le 1$:} Since $\alpha \ge 11$ and $p \le \frac{3}{2}\alpha + 4$, we have $\theta = \frac{\alpha+2}{p} \ge \frac{\alpha+2}{\frac{3}{2}\alpha + 4} \ge \frac{13}{20.5} > 0.634$, so $\frac{2e\delta}{\alpha} \le \frac{2e}{11} < 0.495 < \theta$. Moreover $8A\theta = (\alpha - 4\delta)\theta \ge 7(0.634) > 4.43 > 1 \ge \delta^2$, so Branch~1 closes all $\delta \in (0, 1]$ simultaneously.
+\item \emph{Subcase $1 < \delta \le \delta_{\max}(\alpha)$:} Now $3(\alpha+2) - 2(\frac{3}{2}\alpha + 4 - \delta) = 2\delta - 2 > 0$, so $\theta > \frac{2}{3}$ strictly. Since $u \mapsto \frac{\ln(u+e)}{u}$ is strictly decreasing on $[11,\infty)$,
 \[
-\theta\ln\delta - \frac{\delta^2}{\frac{\alpha}{2}-2\delta} > (0.333 - 0.151)\ln\alpha - 0.384 > 0.182\ln(180) - 0.384 > 0.56 > 0,
+\frac{2e\delta}{\alpha} \le \frac{2e\delta_{\max}}{\alpha} = \frac{e}{2}\sqrt{\frac{\ln(\alpha+e)}{\alpha}} \le \frac{e}{2}\sqrt{\frac{\ln(11+e)}{11}} < 0.6634 < \frac{2}{3} < \theta.
+\]
+If $\alpha \in [11, 180]$, then because $\delta \mapsto \frac{\delta^2}{\alpha - 4\delta}$ is strictly increasing on $(0, \frac{\alpha}{4})$, we have $\frac{\delta^2}{8A\theta} \le \frac{\delta_{\max}^2}{(\alpha - 4\delta_{\max})\cdot(2/3)} = \frac{\frac{3}{32}\ln(\alpha+e)}{1 - \sqrt{\ln(\alpha+e)/\alpha}} < \frac{\frac{3}{32}\ln(183)}{1 - \sqrt{\ln(13.72)/11}} < 0.96 < 1$, so Branch~1 holds for every $\delta \in (1, \delta_{\max}]$. If $\alpha > 180$, either $\delta^2 \le 8A\theta$ (closed by Branch~1) or $\delta^2 > 8A\theta$: in the latter case, $\sqrt{\frac{\ln(\alpha+e)}{\alpha}} < \sqrt{\frac{\ln(183)}{180}} < 0.171$, so $\delta > \sqrt{8A\theta} > \sqrt{\frac{2}{3}\alpha(1 - 0.171)} > \sqrt{0.55\alpha}$, giving $\ln\delta > \frac{1}{2}\ln\alpha - 0.30$ and $\theta\ln\delta > \frac{1}{3}\ln\alpha - 0.20$. Meanwhile $\frac{\delta^2}{4A} \le \frac{\delta_{\max}^2}{\frac{\alpha}{2} - 2\delta_{\max}} = \frac{\frac{1}{8}\ln(\alpha+e)}{1 - \sqrt{\ln(\alpha+e)/\alpha}} < 0.151\ln(\alpha+e) < 0.151\ln\alpha + 0.004$. Hence
+\[
+\theta\ln\delta - \frac{\delta^2}{4A} > (0.333 - 0.151)\ln\alpha - 0.204 > 0.182\ln(180) - 0.204 > 0.74 > 0,
 \]
 closing Branch~2 by \eqref{eq:master}.
 \end{itemize}
 
 \smallskip
-\noindent\textbf{Verification of (iii): $\alpha \ge 2000$ and $\delta = \frac{1}{\sqrt{6}}\sqrt{\alpha\ln\alpha}$.}
-For $\alpha \ge 2000$, set $\eta := \frac{\delta}{\alpha} = \sqrt{\frac{\ln\alpha}{6\alpha}}$. Since $u \mapsto \frac{\ln u}{u}$ is strictly decreasing on $[e,\infty)$, $\eta \le \sqrt{\frac{\ln 2000}{12000}} < 0.0252$. Hence $\frac{2e\delta}{\alpha} = 2e\eta < 0.138 < \frac{2}{3} < \theta$ (as $3(\alpha+2) - 2(\frac{3}{2}\alpha + 4 - \delta) = 2\delta - 2 > 0$). Furthermore, $\kappa := \frac{8A\theta}{\delta^2} = \frac{6\theta(1 - 4\eta)}{\ln\alpha} < \frac{6 \cdot 0.69}{\ln 2000} < 0.545 < 1$, so Branch~2 applies with
+\noindent\textbf{Verification of (iii): $\alpha \ge 2000$ and $0 < \delta \le \delta_1(\alpha) := \frac{1}{\sqrt{6}}\sqrt{\alpha\ln\alpha}$.}
+Every $\delta \le \frac{1}{4}\sqrt{\alpha\ln(\alpha+e)}$ is already proved by (ii), so assume $\delta = c\sqrt{\alpha\ln\alpha}$ with $c \in [\frac{1}{4}, \frac{1}{\sqrt{6}}]$. Set $\eta_{\max} := \frac{\delta_1(\alpha)}{\alpha} = \sqrt{\frac{\ln\alpha}{6\alpha}} \le \sqrt{\frac{\ln 2000}{12000}} < 0.0252$ (since $\frac{\ln u}{u}$ decreases on $[e,\infty)$). Then $\frac{2e\delta}{\alpha} \le 2e\eta_{\max} < 0.138 < \frac{2}{3} < \theta$ (as $\delta > 1$) and $4A = \frac{\alpha}{2} - 2\delta \ge \frac{\alpha}{2}(1 - 4\eta_{\max})$. Moreover, $\theta \le \frac{\alpha + 2}{\frac{3}{2}\alpha + 4 - \delta_1} < \frac{1 + 2/2000}{1.5 - 0.0252} < 0.680$. If $\delta^2 \le 8A\theta$, Branch~1 applies; otherwise Branch~2 applies and we split $c \in [\frac{1}{4}, \frac{1}{\sqrt{6}}]$ at $c = 0.34$:
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{Subcase $c \in [0.25, 0.34]$:} Using $\frac{\alpha y_+}{2} > \delta$, $\theta > \frac{2}{3}$, and $\frac{\delta^2}{4A} \le \frac{2c^2}{1 - 4\eta_{\max}}\ln\alpha \le \frac{2(0.34)^2}{0.8992}\ln\alpha < 0.258\ln\alpha$, we obtain
 \[
-\frac{\alpha y_+}{2} = \frac{\alpha\delta\big(1 + \sqrt{1 - \kappa}\big)}{8A} = \frac{1 + \sqrt{1 - \kappa}}{1 - 4\eta}\,\delta > \big(1 + \sqrt{0.455}\big)\delta > 1.67\,\delta.
+\theta\ln\delta - \frac{\delta^2}{4A} > (0.333 - 0.258)\ln\alpha + \frac{1}{3}\ln\ln\alpha - \frac{2}{3}\ln 4 \ge 0.075\ln(2000) + \frac{1}{3}\ln\ln(2000) - 0.925 > 0.32 > 0.
 \]
-Using $\delta y_+ - A y_+^2 \le \frac{\delta^2}{4A} = \frac{\frac{1}{3}\ln\alpha}{1 - 4\eta}$ and $\theta > \frac{2}{3}$, we obtain
-\begin{align*}
+\item \emph{Subcase $c \in [0.34, \frac{1}{\sqrt{6}}]$:} Here $\kappa := \frac{8A\theta}{\delta^2} \le \frac{\theta}{c^2\ln\alpha} < \frac{0.680}{(0.34)^2 \ln(2000)} < 0.775 < 1$, so $\frac{\alpha y_+}{2} = \frac{1 + \sqrt{1-\kappa}}{1 - 4\delta/\alpha}\,\delta > (1 + \sqrt{0.225})\delta > 1.474\,\delta$. Hence
+\[
 \delta y_+ - A y_+^2 - \theta\ln\!\left(\frac{\alpha y_+}{2}\right)
-&< \frac{\frac{1}{3}\ln\alpha}{1 - 4\eta} - \frac{2}{3}\left(\frac{1}{2}\ln\alpha + \frac{1}{2}\ln\ln\alpha + \ln\frac{1.67}{\sqrt{6}}\right) \\
-&= \frac{4\eta}{1 - 4\eta}\cdot\frac{1}{3}\ln\alpha - \frac{1}{3}\ln\ln\alpha + \frac{2}{3}\ln\frac{\sqrt{6}}{1.67}.
-\end{align*}
-For all $\alpha \ge 2000$, the function $\alpha \mapsto \eta\ln\alpha = \frac{(\ln\alpha)^{3/2}}{\sqrt{6\alpha}}$ is strictly decreasing (derivative $\frac{(\ln\alpha)^{1/2}(3 - \ln\alpha)}{2\sqrt{6}\alpha^{3/2}} < 0$ for $\alpha > e^3$), so $\frac{4\eta}{1-4\eta}\cdot\frac{1}{3}\ln\alpha \le \frac{4(0.0252)}{0.8992}\cdot\frac{\ln 2000}{3} < 0.285$, whereas $\frac{1}{3}\ln\ln\alpha - \frac{2}{3}\ln\frac{\sqrt{6}}{1.67} \ge \frac{1}{3}\ln\ln(2000) - 0.256 > 0.676 - 0.256 = 0.420 > 0.285$. Thus the peak inequality \eqref{eq:master} holds strictly for every $\alpha \ge 2000$ (direct evaluation of \eqref{eq:master} shows it already holds for all $\alpha \ge 178$). This proves (iii).
+< \frac{2c^2\ln\alpha}{1 - 4\eta_{\max}} - \frac{2}{3}\left(\frac{1}{2}\ln\alpha + \frac{1}{2}\ln\ln\alpha + \ln(1.474\,c)\right) =: \psi(c).
+\]
+Differentiating with respect to $c$ gives $\psi'(c) = \frac{4c\ln\alpha}{1 - 4\eta_{\max}} - \frac{2}{3c} \ge 4(0.34)\ln(2000) - \frac{2}{3(0.34)} > 10.3 - 2.0 > 0$, so $\psi(c)$ is strictly increasing on $[0.34, \frac{1}{\sqrt{6}}]$ and achieves its maximum at $c = \frac{1}{\sqrt{6}}$:
+\[
+\psi\!\left(\frac{1}{\sqrt{6}}\right) = \frac{4\eta_{\max}}{1 - 4\eta_{\max}}\cdot\frac{1}{3}\ln\alpha - \frac{1}{3}\ln\ln\alpha + \frac{2}{3}\ln\frac{\sqrt{6}}{1.474}.
+\]
+Since $\alpha \mapsto \eta_{\max}\ln\alpha = \frac{(\ln\alpha)^{3/2}}{\sqrt{6\alpha}}$ decreases strictly for $\alpha > e^3$, for every $\alpha \ge 2000$ we have $\frac{4\eta_{\max}}{1-4\eta_{\max}}\cdot\frac{\ln\alpha}{3} \le \frac{4(0.0252)}{0.8992}\cdot\frac{\ln 2000}{3} < 0.285$, while $\frac{1}{3}\ln\ln\alpha - \frac{2}{3}\ln\frac{\sqrt{6}}{1.474} \ge \frac{1}{3}\ln\ln(2000) - 0.339 > 0.676 - 0.339 = 0.337 > 0.285$. Thus $\psi(c) < 0$ for all $c \in [0.34, \frac{1}{\sqrt{6}}]$ and all $\alpha \ge 2000$ (direct evaluation of \eqref{eq:master} shows the bound already holds for $\alpha \ge 178$). This proves (iii).
+\end{itemize}
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:1}(b)]
-Let $p = \frac{3}{2}\alpha - \delta$ with $\delta = \big(\frac{1}{\sqrt{6}} + o(1)\big)\sqrt{\alpha\ln\alpha}$ as $\alpha \to \infty$, so $\theta = \frac{2}{3} + O(\sqrt{\frac{\ln\alpha}{\alpha}})$ and $\eta = \frac{\delta}{\alpha} = O(\sqrt{\frac{\ln\alpha}{\alpha}})$.
+Because $G_{p,\alpha}(r) \le T(\theta)\exp(L(r))$ for every $r \in (0,1)$, we have $p_{\mathrm{pt}}^{\mathrm{ex}}(\alpha) \le p_{\mathrm{pt}}^{(1)}(\alpha)$ for all $\alpha > 0$. It therefore suffices to prove two rigorous one-sided bounds: (1) an upper bound on $p_{\mathrm{pt}}^{(1)}(\alpha)$ (matching \eqref{eq:asymp} with $+C_1\sqrt{\alpha/\ln\alpha}$), and (2) a matching lower bound on $p_{\mathrm{pt}}^{\mathrm{ex}}(\alpha)$ (showing that at $\delta = \frac{1}{\sqrt{6}}\sqrt{\alpha\ln\alpha} + \frac{1}{2\sqrt{6}}\frac{\sqrt{\alpha}\ln\ln\alpha}{\sqrt{\ln\alpha}} + C_2\sqrt{\frac{\alpha}{\ln\alpha}}$, there exists an explicit point $r_* \in (0,1)$ with $G_{p,\alpha}(r_*) > T(\theta)$).
 
 \smallskip
-\noindent\emph{Exact asymptotics of $p_{\mathrm{pt}}^{(1)}(\alpha)$.}
-For $y = 1 - r \asymp \frac{\delta}{\alpha}$, $c = \frac{\alpha y}{2(1-y)} \asymp \delta \to \infty$, so $\ln f_\theta(c) = -\theta\ln c + O(c^{-(1-\theta)}) = -\frac{2}{3}\ln(\frac{\alpha y}{2}) + O(\delta^{-1/3} + \eta\ln\delta)$. By Lemma~\ref{lem:taylor} and its reverse lower bound (the tail $\sum_{n\ge 3}$ is $O(\alpha y^3) = O(\delta^3/\alpha^2) = o(1)$),
-\[
-L(1-y) = \delta y - \frac{\alpha}{8} y^2 - \frac{2}{3}\ln\!\left(\frac{\alpha y}{2}\right) + O\!\left(\eta\ln\alpha + \delta^{-1/3}\right).
-\]
-Maximizing over $y > 0$ places the peak at $y_* = \frac{4\delta}{\alpha}\big(1 + O(\frac{1}{\ln\alpha})\big)$ (where $c(1-y_*) = 2\delta(1+o(1))$), with peak height
-\begin{equation}\label{eq:peak-k1}
-\max_{r \in (0,1)} L(r) = \frac{2\delta^2}{\alpha} - \frac{2}{3}\ln(2\delta) + O(1).
-\end{equation}
-Setting $\frac{2\delta^2}{\alpha} = \frac{2}{3}\ln(2\delta) + O(1)$ and writing $\delta = \frac{1}{\sqrt{6}}\sqrt{\alpha\ln\alpha}(1 + u)$ yields
-\[
-\frac{1}{3}\ln\alpha\,(1 + 2u + u^2) = \frac{1}{3}\ln\alpha + \frac{1}{3}\ln\ln\alpha + O(1)
-\implies u = \frac{\ln\ln\alpha}{2\ln\alpha} + O\!\left(\frac{1}{\ln\alpha}\right),
-\]
-which proves \eqref{eq:asymp} for $p_{\mathrm{pt}}^{(1)}(\alpha)$.
+\noindent\emph{Step 1 (Upper bound on $p_{\mathrm{pt}}^{(1)}(\alpha)$).}
+Fix any constant $C_1 > 0$ and take $\delta = \delta_-(\alpha) := \frac{1}{\sqrt{6}}\sqrt{\alpha\ln\alpha} + \frac{1}{2\sqrt{6}}\frac{\sqrt{\alpha}\ln\ln\alpha}{\sqrt{\ln\alpha}} - C_1\sqrt{\frac{\alpha}{\ln\alpha}}$ (and note by the proof of (iii) that any smaller $\delta$ is automatically covered). Then $\eta = \frac{\delta}{\alpha} = O(\sqrt{\frac{\ln\alpha}{\alpha}})$, $\theta = \frac{2}{3} + O(\eta)$, and $\kappa = \frac{8A\theta}{\delta^2} = O(\frac{1}{\ln\alpha})$, so $1 + \sqrt{1-\kappa} = 2 - O(\frac{1}{\ln\alpha})$ and $\frac{\alpha y_+}{2} = 2\delta\big(1 + O(\frac{1}{\ln\alpha})\big)$. Substituting into the Master Criterion \eqref{eq:master}:
+\begin{align*}
+\delta y_+ - A y_+^2 - \theta\ln\!\left(\frac{\alpha y_+}{2}\right)
+&\le \frac{2\delta^2}{\alpha}\big(1 + O(\eta)\big) - \frac{2}{3}\ln(2\delta) + O\!\left(\eta\ln\alpha + \frac{1}{\ln\alpha}\right) \\
+&= \left(\frac{1}{3}\ln\alpha + \frac{1}{3}\ln\ln\alpha - \frac{4C_1}{\sqrt{6}} + O(1)\right) - \left(\frac{1}{3}\ln\alpha + \frac{1}{3}\ln\ln\alpha + \frac{2}{3}\ln\frac{2}{\sqrt{6}} + o(1)\right) \\
+&= -\frac{4C_1}{\sqrt{6}} + O(1) < 0
+\end{align*}
+for a sufficiently large absolute constant $C_1$ and all large $\alpha$. Thus $p_{\mathrm{pt}}^{\mathrm{ex}}(\alpha) \le p_{\mathrm{pt}}^{(1)}(\alpha) \le \frac{3}{2}\alpha + 4 - \delta_-(\alpha)$.
 
 \smallskip
-\noindent\emph{Exact asymptotics of $p_{\mathrm{pt}}^{\mathrm{ex}}(\alpha)$.}
-Inside \eqref{eq:G-I}, substitute $v = c w$ where $c = \alpha\frac{1-r}{2r}$:
+\noindent\emph{Step 2 (Lower bound on $p_{\mathrm{pt}}^{\mathrm{ex}}(\alpha)$).}
+Fix a constant $C_2 > 0$, set $\delta = \delta_+(\alpha) := \frac{1}{\sqrt{6}}\sqrt{\alpha\ln\alpha} + \frac{1}{2\sqrt{6}}\frac{\sqrt{\alpha}\ln\ln\alpha}{\sqrt{\ln\alpha}} + C_2\sqrt{\frac{\alpha}{\ln\alpha}}$, let $p = \frac{3}{2}\alpha - \delta$, and evaluate \eqref{eq:G-I} at the single explicit point $r_* := 1 - y_*$ with $y_* := \frac{4\delta}{\alpha} = O(\sqrt{\frac{\ln\alpha}{\alpha}})$. Using the exact alternating power series of $\ln(1 - y_*/2)$ and $\ln(1 - y_*)$, the cubic and higher terms contribute $O(\alpha y_*^3 + \delta y_*^2) = O(\delta^3/\alpha^2) = o(1)$, while $(p - 4 - \alpha) = \frac{\alpha}{2} - \delta - 4$ gives
 \[
-I(r) := \int_0^{\frac{2r}{1-r}} \frac{w^{\theta-1}}{1+w}\left(1 - \frac{1-r}{2r}w\right)^\alpha dw
-= c^{-\theta} \int_0^\alpha \frac{v^{\theta-1}}{1 + v/c}\left(1 - \frac{v}{\alpha}\right)^\alpha dv.
+\alpha\ln\!\left(\frac{2}{1+r_*}\right) + (p - 4 - \alpha)\ln r_* = \delta y_* - \frac{\alpha}{8} y_*^2 + O(y_*) = \frac{2\delta^2}{\alpha} + o(1).
 \]
-For $c \to \infty$ with $c = o(\alpha)$, dominated convergence (using $(1 - v/\alpha)^\alpha \le e^{-v}$ and $\frac{1}{1+v/c} \le 1$) gives $\int_0^\alpha \frac{v^{\theta-1}}{1+v/c}(1 - \frac{v}{\alpha})^\alpha dv = \Gamma(\theta) + O(c^{-1} + \alpha^{-1})$. Since $\frac{\Gamma(\theta)}{T(\theta)} = \frac{\Gamma(\theta)\sin(\pi\theta)}{\pi} = \frac{1}{\Gamma(1-\theta)}$, we obtain at the peak $y_* = \frac{4\delta}{\alpha}$:
+For the integral $I(r_*)$ in \eqref{eq:G-I}, substitute $v = c_* w$ with $c_* := \alpha\frac{y_*}{2(1-y_*)} = 2\delta(1 + O(\eta))$ and restrict the integration domain from $[0, \alpha]$ to $[0, \sqrt{\alpha}]$:
 \[
-\ln\!\left(\frac{G_{p,\alpha}(1-y_*)}{T(\theta)}\right) = \frac{2\delta^2}{\alpha} - \frac{2}{3}\ln(2\delta) - \ln\Gamma\!\left(\frac{1}{3}\right) + o(1).
+I(r_*) = c_*^{-\theta} \int_0^\alpha \frac{v^{\theta-1}}{1 + v/c_*}\left(1 - \frac{v}{\alpha}\right)^\alpha dv
+\ge c_*^{-\theta} \int_0^{\sqrt{\alpha}} \frac{v^{\theta-1}}{1 + v/c_*}\left(1 - \frac{v}{\alpha}\right)^\alpha dv.
 \]
-Because the extra term $-\ln\Gamma(1/3) \approx -0.9854$ is $O(1)$ (shifting $\delta$ only at third order by $+\frac{\sqrt{6}}{4}\ln\Gamma(1/3)\sqrt{\frac{\alpha}{\ln\alpha}}$), solving $\max_r \ln(G_{p,\alpha}(r)/T(\theta)) = 0$ yields the exact same two-order expansion \eqref{eq:asymp} for $p_{\mathrm{pt}}^{\mathrm{ex}}(\alpha)$ as for $p_{\mathrm{pt}}^{(1)}(\alpha)$. (On the complementary regions $c = O(1)$ and $y \gg \delta/\alpha$, the upper bound $G_{p,\alpha} \le T(\theta)\cdot\frac{2^\alpha r^{p-4-\alpha}}{(1+r)^\alpha} f_\theta(c)$ already guarantees negativity, completing the two-sided proof.)
+On $[0, \sqrt{\alpha}]$, we have $\frac{1}{1+v/c_*} \ge 1 - \frac{v}{c_*}$ and $\alpha\ln(1 - \frac{v}{\alpha}) \ge -v - \frac{v^2}{\alpha}$ (for $\alpha \ge 4$), so $(1 - \frac{v}{\alpha})^\alpha \ge e^{-v}(1 - \frac{v^2}{\alpha})$. Integrating term by term yields
+\[
+I(r_*) \ge c_*^{-\theta}\left(\Gamma(\theta) - \int_{\sqrt{\alpha}}^\infty v^{\theta-1} e^{-v}\,dv - \frac{\Gamma(\theta+1)}{c_*} - \frac{\Gamma(\theta+2)}{\alpha}\right) = c_*^{-\theta}\big(\Gamma(\theta) - O(\delta^{-1})\big).
+\]
+Since $\frac{\Gamma(\theta)}{T(\theta)} = \frac{\Gamma(\theta)\sin(\pi\theta)}{\pi} = \frac{1}{\Gamma(1-\theta)} = \frac{1}{\Gamma(1/3)} + O(\eta)$ and $\theta\ln c_* = \frac{2}{3}\ln(2\delta) + O(\eta\ln\alpha)$, we obtain
+\begin{align*}
+\ln\!\left(\frac{G_{p,\alpha}(r_*)}{T(\theta)}\right)
+&\ge \frac{2\delta^2}{\alpha} - \frac{2}{3}\ln(2\delta) - \ln\Gamma\!\left(\frac{1}{3}\right) + o(1) \\
+&= \frac{4C_2}{\sqrt{6}} - \frac{2}{3}\ln\frac{2}{\sqrt{6}} - \ln\Gamma\!\left(\frac{1}{3}\right) + o(1).
+\end{align*}
+Choosing $C_2 > \frac{\sqrt{6}}{4}\big(\frac{2}{3}\ln\frac{2}{\sqrt{6}} + \ln\Gamma(\frac{1}{3})\big) \approx 0.521$ forces $G_{p,\alpha}(r_*) > T(\theta)$ for all sufficiently large $\alpha$, proving $p_{\mathrm{pt}}^{(1)}(\alpha) \ge p_{\mathrm{pt}}^{\mathrm{ex}}(\alpha) > \frac{3}{2}\alpha - \delta_+(\alpha)$. Combining Steps~1 and~2 establishes \eqref{eq:asymp} for both thresholds.
 \end{proof}
 
 Table~\ref{tab:comparison} illustrates the quantitative dominance of Theorem~\ref{thm:1} over Bao--Tian--Wulan \cite{BTW2026} across five decades of $\alpha$.
 
 \begin{table}[htbp]
 \centering
+\small
 \caption{Comparison of large-$p$ thresholds for Karapetrovi\'c's conjecture across $\alpha \in [1, 10^5]$: Bao--Tian--Wulan \cite{BTW2026} (Prop.~2.2), our elementary $k=1$ Rational--Euler bound \eqref{eq:k1bound}, and the exact zero-loss pointwise kernel $G_{p,\alpha}$. The last column confirms convergence to the two-order theory $\frac{1}{\sqrt{6}}\big(1 + \frac{\ln\ln\alpha}{2\ln\alpha}\big)$ ($1/\sqrt{6} \approx 0.40825$).}
 \label{tab:comparison}
 \begin{tabular}{rrrrrr}
@@ -431,7 +451,7 @@ $100\,000$& $150\,003.500$& $149\,519.810$& ---     & $+483.690$ & $+0.4475$ \\
 \end{table}
 
 % ==============================================================================
-\section{Proof of Theorem~\ref{thm:3}: Hardy-Monotonicity Abel Tail and All-$\alpha$ Singular-Boundary Law}\label{sec:thm3}
+\section{Proof of Theorem~\ref{thm:3}: Hardy-Monotonicity Abel Tail and All-\texorpdfstring{$\alpha$}{alpha} Singular-Boundary Law}\label{sec:thm3}
 % ==============================================================================
 
 Every prior study of Karapetrovi\'c's conjecture demanded pointwise non-positivity of the radial defect ($\widetilde{F}_{p,\alpha}(r) \le 0$ for all $r \in (0,1)$), which is impossible whenever $p < \alpha + 3$ because $G_{p,\alpha}(r) \asymp r^{p-4-\alpha+\theta} \to +\infty$ as $r \to 0^+$ (note $p - 4 - \alpha + \theta = \delta - 1 - \varepsilon < 0$ for $0 < \delta < 1$). The key insight is to exploit \emph{Hardy's convexity theorem}: for every $f \in \Hol(\D)$, the integral mean $r \mapsto M_p^p(r, f)$ is non-decreasing on $[0, 1)$.
@@ -442,11 +462,11 @@ Let $\alpha \ge 0$ and $p > \alpha + 2$. If $\Psi_{p,\alpha}(s) \le 0$ for all $
 
 \begin{proof}
 By density of polynomials $\Pcal$ in $A^p_\alpha(\D)$ and the lower bound \eqref{eq:lower}, it suffices to prove $\mathcal{Q}_{p,\alpha}(f) \le 0$ in \eqref{eq:Hdefect} for every $f \in \Pcal$. For any $f \in \Pcal$, $M_p^p(r, f)$ is continuous and bounded on $[0,1]$, locally Lipschitz on $(0,1)$, and non-decreasing on $[0,1]$ by Hardy's theorem \cite[Theorem~1.5]{Du} (indeed, $|f|^p$ is subharmonic on $\C$). Hence its distributional derivative $\mu_f := d M_p^p(\cdot, f)$ is a finite non-negative Borel measure on $[0,1]$ with $M_p^p(r, f) = |f(0)|^p + \int_{(0,r]} d\mu_f(s)$. Moreover, $r \mapsto (1-r^2)^\alpha r\,\widetilde{F}_{p,\alpha}(r)$ is in $L^1(0,1)$ because $(1-r^2)^\alpha r G_{p,\alpha}(r) = O(r^{\delta - \varepsilon})$ as $r \to 0^+$ with $\delta - \varepsilon = \frac{\delta(\alpha+1+\delta)}{\alpha+2+\delta} > 0$, and $G_{p,\alpha}(r) \to T(\theta)$ as $r \to 1^-$. Applying Fubini's theorem (integration by parts) yields
-\begin{equation}\label{eq:abel-ibp}
+\begin{align}
 \mathcal{Q}_{p,\alpha}(f)
-= \int_0^1 \left(|f(0)|^p + \int_{(0,r]} d\mu_f(s)\right)(1-r^2)^\alpha r\,\widetilde{F}_{p,\alpha}(r)\,dr
-= |f(0)|^p \Psi_{p,\alpha}(0) + \int_{(0,1)} \Psi_{p,\alpha}(s)\,d\mu_f(s) \le 0,
-\end{equation}
+&= \int_0^1 \left(|f(0)|^p + \int_{(0,r]} d\mu_f(s)\right)(1-r^2)^\alpha r\,\widetilde{F}_{p,\alpha}(r)\,dr \nonumber \\
+&= |f(0)|^p \Psi_{p,\alpha}(0) + \int_{(0,1)} \Psi_{p,\alpha}(s)\,d\mu_f(s) \le 0, \label{eq:abel-ibp}
+\end{align}
 since $|f(0)|^p \ge 0$, $\mu_f \ge 0$, and $\Psi_{p,\alpha}(s) \le 0$ for all $s \in [0,1]$. (The discrete counterpart of \eqref{eq:abel-ibp} is formalized in Lean~4 as \texttt{hardy\_abel\_nonpos}.)
 \end{proof}
 
@@ -459,10 +479,10 @@ For all $\alpha \ge 0$ and $p > \alpha + 2$,
 
 \begin{proof}
 In $\int_0^1 (1-r^2)^\alpha r G_{p,\alpha}(r)\,dr$, the factor $(1+r)^\alpha$ cancels identically, leaving
-\[
-\int_0^1 (1-r)^\alpha r^{p-3-2\alpha} \int_0^{\frac{2r}{1-r}} \frac{w^{\theta-1}}{1+w}\big(2r - (1-r)w\big)^\alpha dw\,dr
-= \int_0^\infty \frac{w^{\theta-1}}{1+w} \left[\int_{\frac{w}{w+2}}^1 (1-r)^\alpha r^{p-3-2\alpha}\big(2r - (1-r)w\big)^\alpha dr\right] dw.
-\]
+\begin{align*}
+&\int_0^1 (1-r)^\alpha r^{p-3-2\alpha} \int_0^{\frac{2r}{1-r}} \frac{w^{\theta-1}}{1+w}\big(2r - (1-r)w\big)^\alpha dw\,dr \\
+&\qquad= \int_0^\infty \frac{w^{\theta-1}}{1+w} \left[\int_{\frac{w}{w+2}}^1 (1-r)^\alpha r^{p-3-2\alpha}\big(2r - (1-r)w\big)^\alpha dr\right] dw.
+\end{align*}
 For fixed $w > 0$, substitute $r = \frac{w + 2u}{w + 2}$ ($u \in (0,1)$), so $dr = \frac{2\,du}{w+2}$, $1 - r = \frac{2(1-u)}{w+2}$, and $2r - (1-r)w = 2u$ (Lean~4: \texttt{wu\_endpoint\_kernel\_cancel}). The inner integral simplifies to $\frac{2^{2\alpha+1}}{(2+w)^{p-2-\alpha}} \int_0^1 u^\alpha(1-u)^\alpha(w+2u)^{p-3-2\alpha}\,du$. Subtracting $\int_0^1 (1-r^2)^\alpha r T(\theta)\,dr = \frac{1}{2(\alpha+1)} \int_0^\infty \frac{w^{\theta-1}}{1+w}\,dw$ gives \eqref{eq:psi0-wu}.
 \end{proof}
 
@@ -488,12 +508,12 @@ Assume $0 < \varepsilon \le \varepsilon_0(\alpha)$ as defined in \eqref{eq:eps0}
 \smallskip
 \noindent\emph{Step A (Right tail $r \in [1-y_0, 1)$, $y_0 := \frac{1}{6(\alpha+4)} \le \frac{1}{24}$).}
 Write $y = 1 - r \in (0, y_0]$. Using $-\ln(1-u) \le \frac{u}{1-u}$ on $[0,1)$,
-\[
+\begin{align*}
 \ln\!\left(\frac{2^\alpha r^{\delta-2}}{(1+r)^\alpha}\right)
-\le -\alpha\ln\!\left(1 - \frac{y}{2}\right) - 2\ln(1-y)
-\le \frac{\alpha y/2}{1 - 1/48} + \frac{2y}{1 - 1/24}
-= \left(\frac{24}{47}\alpha + \frac{48}{23}\right)y \le \frac{12}{23}(\alpha+4)y \le \frac{2}{23} < \frac{1}{10}.
-\]
+&\le -\alpha\ln\!\left(1 - \frac{y}{2}\right) - 2\ln(1-y)
+\le \frac{\alpha y/2}{1 - 1/48} + \frac{2y}{1 - 1/24} \\
+&= \left(\frac{24}{47}\alpha + \frac{48}{23}\right)y \le \frac{12}{23}(\alpha+4)y \le \frac{2}{23} < \frac{1}{10}.
+\end{align*}
 Since $e^t \le 1 + \frac{11}{10}t$ on $[0, \frac{1}{10}]$, the prefactor obeys $\frac{2^\alpha r^{\delta-2}}{(1+r)^\alpha} \le 1 + \frac{66}{115}(\alpha+4)y < 1 + \frac{3}{5}(\alpha+4)y$. For the integral $J_{1-\varepsilon}(A)$ with $A = \frac{2r}{1-r}$, since $1 + w \le (1 + A^{-1})w = \frac{1+r}{2r}w$ for $w \ge A$,
 \begin{equation}\label{eq:tail-lower}
 T(\theta) - J_{1-\varepsilon}(A) = \int_A^\infty \frac{w^{-\varepsilon}}{1+w}\,dw \ge \frac{2r}{1+r}\int_A^\infty w^{-1-\varepsilon}\,dw = \frac{2r}{1+r}\cdot \frac{A^{-\varepsilon}}{\varepsilon}.
@@ -523,16 +543,16 @@ By Bernoulli's inequality and $2r_1^2 \le \frac{1}{2(\alpha+1)}$, $(1 - 2r_1^2)^
 \smallskip
 \noindent\emph{Step C (Left stub $s \in [0, r_1]$).}
 For $r \in (0, r_1] \subset (0, \frac{1}{3}]$, $A(r) = \frac{2r}{1-r} \le 3r \le 1$, so \eqref{eq:Jbound} yields $J_{1-\varepsilon}(A(r)) \le \frac{(3r)^{1-\varepsilon}}{1-\varepsilon} \le 4 r^{1-\varepsilon}$. Since $\delta - \varepsilon > 0$ and $(1-r)^\alpha \le 1$, we obtain $(1-r^2)^\alpha r G_{p,\alpha}(r) \le 4\cdot 2^\alpha r^{\delta-\varepsilon} \le 4\cdot 2^\alpha$. Consequently, for every $s \in [0, r_1]$,
-\[
-\Psi_{p,\alpha}(s) \le \int_0^{r_1} (1-r^2)^\alpha r G_{p,\alpha}(r)\,dr + \Psi_{p,\alpha}(r_1)
-< 4\cdot 2^\alpha r_1 - \frac{1}{12(\alpha+1)\varepsilon}
+\begin{align*}
+\Psi_{p,\alpha}(s) &\le \int_0^{r_1} (1-r^2)^\alpha r G_{p,\alpha}(r)\,dr + \Psi_{p,\alpha}(r_1) \\
+&< 4\cdot 2^\alpha r_1 - \frac{1}{12(\alpha+1)\varepsilon}
 = 4\cdot 2^{\frac{3}{2}\alpha}\sqrt{M(\alpha)\varepsilon} - \frac{1}{12(\alpha+1)\varepsilon} \le 0,
-\]
+\end{align*}
 where the last inequality is equivalent to $\varepsilon \le \big(48(\alpha+1)\sqrt{M(\alpha)}\big)^{-2/3} 2^{-\alpha}$, the fourth constraint in \eqref{eq:eps0}. Thus $\Psi_{p,\alpha}(s) \le 0$ for all $s \in [0,1]$, and Proposition~\ref{prop:abel} finishes the proof.
 \end{proof}
 
 % ==============================================================================
-\section{Proof of Theorem~\ref{thm:2}(b): Complete All-$p$ Resolution on {$[0,5]$}}\label{sec:thm2}
+\section{Proof of Theorem~\ref{thm:2}(b): Complete All-\texorpdfstring{$p$}{p} Resolution on \texorpdfstring{$[0,5]$}{[0,5]}}\label{sec:thm2}
 % ==============================================================================
 
 By Theorem~\ref{thm:1}(a)(i), Karapetrovi\'c's conjecture holds for all $\alpha \in [0,5]$ and $p \ge \frac{3}{2}\alpha + 4$. By Theorem~\ref{thm:3}, it holds for all $\alpha \in [0,5]$ and $p \in (\alpha+2, \alpha+2+\delta_0(\alpha)]$. Direct outward-rounded verification over 20 subintervals $[\frac{k}{4}, \frac{k+1}{4}]$ ($0 \le k \le 19$) confirms $\delta_0(\alpha) > \frac{1}{1000}$ uniformly on $[0,5]$ (at $\alpha = 5$, $\delta_0(5) \approx 1.515 \times 10^{-3} > 10^{-3}$). Thus, switching to the wrapping-free parameterization
@@ -547,9 +567,27 @@ To eliminate all floating-point rounding ambiguity, we represent every real numb
 For any rational box $B = [\underline{\alpha}, \overline{\alpha}] \times [\underline{\delta}, \overline{\delta}] \subset \mathcal{B}$, we have $\varepsilon = \frac{\delta}{\alpha+2+\delta} \in [\underline{\varepsilon}, \overline{\varepsilon}]$ with $\underline{\varepsilon} = \frac{\underline{\delta}}{\overline{\alpha}+2+\underline{\delta}}$ and $\overline{\varepsilon} = \frac{\overline{\delta}}{\underline{\alpha}+2+\overline{\delta}}$, $\theta = 1 - \varepsilon \in [\underline{\theta}, \overline{\theta}]$, and exact positive bounds $\underline{T} \le T(\theta) \le \overline{T}$. Soundness on $B \times [0,1]$ is guaranteed by four analytic lemmas (all algebraic monotonicity steps kernel-verified in Lean~4):
 \begin{enumerate}[label=(\roman*),leftmargin=2em]
 \item \emph{Zero-discretization right tail $[1-y_0, 1)$.} Exactly as in Step~A of Theorem~\ref{thm:3}, writing $C := \frac{\overline{\alpha}}{2-y_0} + \frac{\max(0, 2-\underline{\delta})}{1-y_0}$, $C' := C e^{C y_0}$, and $K_0 := \frac{\sin(\pi\overline{\varepsilon})}{\pi\overline{\varepsilon}}\cdot\frac{2(1-y_0)}{2-y_0}\cdot 2^{-\overline{\varepsilon}}$, the single scalar inequality $C' y_0^{\underline{\theta}} \le K_0$ implies $G_{p,\alpha}(r) \le T(\theta)$ pointwise for all $r \in [1-y_0, 1)$, hence $\Psi_{p,\alpha}(s) \le 0$ for all $s \in [1-y_0, 1]$.
-\item \emph{Exact radial monotonicity of the inner M\"obius integral.} Setting $I(r; \theta, \alpha) := \int_0^{A(r)} \frac{w^{\theta-1}}{1+w}(1 - \frac{w}{A(r)})^\alpha\,dw$ with $A(r) = \frac{2r}{1-r}$, both $A(r)$ and $1 - \frac{w}{A(r)}$ increase with $r$ (Lean~4: \texttt{kernel\_cutoff\_monotone\_A}), so $\max_{r \in [r_0, r_1]} I(r) = I(r_1)$ with \emph{zero} $r_0/r_1$ wrapping. Moreover, at the single endpoint $A_1 = A(r_1)$, $I(r_1)$ is bounded above by the minimum of (a) direct outward-rounded quadrature on a precomputed global $w$-grid (splitting at $w = 1$ so $w^{\theta-1}$ is monotone in $\theta$ on each subinterval) and (b) exact tail-and-deficit subtraction $\overline{T} - \underline{\mathrm{Tail}}(A_1) - \underline{\mathrm{Deficit}}(A_1)$ using \eqref{eq:tail-lower}.
-\item \emph{Wrapping-free stub and bin bounds on $[0, 1-y_0]$.} Partitioning $[0, 1-y_0]$ into $0 = r_0 < r_1 < \dots < r_M = 1-y_0$ (clustered near $0$ and geometrically near $1$): on the first bin $[0, r_1]$, $E(\alpha, \delta) := \delta - \varepsilon = \frac{\delta(\alpha+1+\delta)}{\alpha+2+\delta} > 0$ is strictly increasing in both $\alpha$ and $\delta$ (Lean~4: \texttt{delta\_param\_E\_monotone\_alpha}, \texttt{delta\_param\_E\_monotone\_delta}), giving an integrable closed-form bound $U_1 \ge \int_0^{r_1} (1-r^2)^\alpha r G_{p,\alpha}(r)\,dr$. On every bin $[r_{j-1}, r_j]$ ($j \ge 2$), $U_j := 2^{\overline{\alpha}}(1-r_{j-1})^{\underline{\alpha}}\frac{r_j^{\underline{\delta}} - r_{j-1}^{\underline{\delta}}}{\underline{\delta}}\overline{I}(r_j)$ and $L_j := \underline{T}\cdot\frac{(1-r_{j-1}^2)^{\overline{\alpha}+1} - (1-r_j^2)^{\overline{\alpha}+1}}{2(\overline{\alpha}+1)}$.
-\item \emph{Pointwise negative-mass harvesting and all-$s$ suffix check.} On bin $j \ge 2$, if $\overline{G}_j := (\frac{2}{1+r_{j-1}})^{\overline{\alpha}} \max(r_{j-1}^{\underline{\delta}-2}, r_j^{\underline{\delta}-2}) \overline{I}(r_j) \le \underline{T}$, then $\widetilde{F}_{p,\alpha}(r) \le -(\underline{T} - \overline{G}_j) \le 0$ pointwise on $[r_{j-1}, r_j]$, so $\int_s^{r_j} (1-r^2)^\alpha r \widetilde{F}\,dr \le 0$ for all $s \in [r_{j-1}, r_j]$ and the full bin integral is at most $D_j := \min\big(U_j - L_j,\; -(\underline{T} - \overline{G}_j)\underline{W}_j\big) \le 0$ (where $\underline{W}_j = L_j/\underline{T}$). Otherwise we set $\mathrm{peak}_j := U_j$ and $D_j := U_j - L_j$. If $\mathrm{peak}_k + \sum_{j=k+1}^M D_j \le 0$ for every $k = 1, \dots, M$, then $\Psi_{p,\alpha}(s) \le 0$ for every real $s \in [0,1]$ and every $(\alpha, \delta) \in B$.
+\item \emph{Exact radial monotonicity of the inner M\"obius integral and explicit $w$-grid enclosures.} Setting $I(r; \theta, \alpha) := \int_0^{A(r)} \frac{w^{\theta-1}}{1+w}\big(1 - \frac{w}{A(r)}\big)^\alpha\,dw$ with $A(r) := \frac{2r}{1-r}$, both $A(r)$ and $1 - \frac{w}{A(r)}$ increase with $r$ (Lean~4: \texttt{kernel\_cutoff\_monotone\_A}), so $\max_{r \in [r_0, r_1]} I(r) = I(r_1)$ with \emph{zero} $r_0/r_1$ wrapping. Given a fixed global node grid $0 = w_0 < w_1 < \dots < w_K$ containing $w = 1$, write $\widetilde{w}_{i+1} := \min(w_{i+1}, A_1)$ for $A_1 := A(r_1)$, and set $\theta_i^+ := \underline{\theta}$ (resp.\ $\theta_i^- := \overline{\theta}$) when $\widetilde{w}_{i+1} \le 1$, and $\theta_i^+ := \overline{\theta}$ (resp.\ $\theta_i^- := \underline{\theta}$) when $w_i \ge 1$. Because $(1+w)^{-1}$ and $(1 - w/A_1)^\alpha$ decrease in $w$ while $w^{\theta-1} \le w^{\theta_i^+ - 1}$ and $w^{\theta-1} \ge w^{\theta_i^- - 1}$ on $[w_i, \widetilde{w}_{i+1}]$, we have $I(r_1) \le \overline{I}(r_1) := \min\big(\overline{I}_{\mathrm{dir}}(r_1),\, \overline{I}_{\mathrm{sub}}(r_1)\big)$, where
+\begin{align*}
+\overline{I}_{\mathrm{dir}}(r_1) &:= \sum_{w_i < A_1} \frac{(1 - w_i/A_1)^{\underline{\alpha}}}{1 + w_i}\cdot \frac{\widetilde{w}_{i+1}^{\theta_i^+} - w_i^{\theta_i^+}}{\theta_i^+}, \\
+\overline{I}_{\mathrm{sub}}(r_1) &:= \overline{T} - \frac{A_1}{A_1 + 1}\cdot\frac{A_1^{-\overline{\varepsilon}}}{\overline{\varepsilon}} - \sum_{w_{i+1} \le A_1} \frac{1 - (1 - w_i/A_1)^{\underline{\alpha}}}{1 + w_{i+1}}\cdot \frac{w_{i+1}^{\theta_i^-} - w_i^{\theta_i^-}}{\theta_i^-} \qquad (A_1 \ge 1),
+\end{align*}
+with $\overline{I}_{\mathrm{sub}}$ following from \eqref{eq:tail-lower} and $I(r_1) = T(\theta) - \int_{A_1}^\infty \frac{w^{\theta-1}}{1+w}\,dw - \int_0^{A_1} \frac{w^{\theta-1}}{1+w}[1 - (1-w/A_1)^\alpha]\,dw$.
+\item \emph{Wrapping-free stub and bin bounds on $[0, 1-y_0]$.} Partitioning $[0, 1-y_0]$ into $0 = r_0 < r_1 < \dots < r_M = 1-y_0$ (clustered near $0$ and geometrically near $1$): on the first bin $[0, r_1]$, since $I(r) \le \int_0^{A(r)} w^{\theta-1}\,dw = \frac{A(r)^\theta}{\theta} = \frac{(2r)^\theta}{\theta(1-r)^\theta}$ and $(1-r)^\alpha \le 1$, we have $(1-r^2)^\alpha r G_{p,\alpha}(r) \le \frac{2^{\alpha+\theta}}{\theta(1-r)^\theta}\,r^{E(\alpha,\delta)}$, where $E(\alpha, \delta) := \delta - \varepsilon = \frac{\delta(\alpha+1+\delta)}{\alpha+2+\delta} > 0$ is strictly increasing in both $\alpha$ and $\delta$ (Lean~4: \texttt{delta\_param\_E\_monotone\_alpha}, \texttt{delta\_param\_E\_monotone\_delta}). Letting $\underline{E}_0 := E(\underline{\alpha}, \underline{\delta}) > 0$ gives the explicit integrable first-bin bound
+\[
+\int_0^{r_1} (1-r^2)^\alpha r G_{p,\alpha}(r)\,dr \le U_1 := \frac{2^{\overline{\alpha}+\overline{\theta}}}{\underline{\theta}\,(1 - r_1)^{\overline{\theta}}}\cdot \frac{r_1^{\underline{E}_0 + 1}}{\underline{E}_0 + 1}.
+\]
+On every bin $[r_{j-1}, r_j]$ ($j \ge 2$),
+\[
+U_j := 2^{\overline{\alpha}}(1-r_{j-1})^{\underline{\alpha}}\,\frac{r_j^{\underline{\delta}} - r_{j-1}^{\underline{\delta}}}{\underline{\delta}}\,\overline{I}(r_j),
+\qquad
+L_j := \underline{T}\cdot\frac{(1-r_{j-1}^2)^{\overline{\alpha}+1} - (1-r_j^2)^{\overline{\alpha}+1}}{2(\overline{\alpha}+1)}.
+\]
+\item \emph{Pointwise negative-mass harvesting and all-$s$ suffix check.} On bin $j \ge 2$, let
+\[
+\overline{G}_j := \left(\frac{2}{1+r_{j-1}}\right)^{\overline{\alpha}} \max\!\big(r_{j-1}^{\underline{\delta}-2},\, r_j^{\underline{\delta}-2}\big)\,\overline{I}(r_j).
+\]
+If $\overline{G}_j \le \underline{T}$, then $\widetilde{F}_{p,\alpha}(r) \le -(\underline{T} - \overline{G}_j) \le 0$ pointwise on $[r_{j-1}, r_j]$, so $\int_s^{r_j} (1-r^2)^\alpha r \widetilde{F}\,dr \le 0$ for all $s \in [r_{j-1}, r_j]$ and the full bin integral is at most $D_j := \min\big(U_j - L_j,\; -(\underline{T} - \overline{G}_j)\underline{W}_j\big) \le 0$ (where $\underline{W}_j = L_j/\underline{T}$). Otherwise we set $\mathrm{peak}_j := U_j$ and $D_j := U_j - L_j$. If $\mathrm{peak}_k + \sum_{j=k+1}^M D_j \le 0$ for every $k = 1, \dots, M$, then $\Psi_{p,\alpha}(s) \le 0$ for every real $s \in [0,1]$ and every $(\alpha, \delta) \in B$.
 \end{enumerate}
 
 Adaptive bisection over the ten vertical strips $[\frac{k}{2}, \frac{k+1}{2}] \times [\frac{1}{1000}, \frac{k+1}{4} + 2]$ ($0 \le k \le 9$) certifies all of $\mathcal{B}$ in $492$ boxes (Table~\ref{tab:strips}; exact counts: $54, 25, 22, 26, 26, 29, 33, 54, 73, 150$), completing the proof of Theorem~\ref{thm:2}(b). Figure~\ref{fig:tail} displays the Abel-tail transition across $\alpha_* \approx 5.9725$ alongside the two-order asymptotic convergence of Theorem~\ref{thm:1}(b).
@@ -614,18 +652,21 @@ At $N = 0$ ($f \equiv 1$), $\Psi_{\lambda\alpha,\alpha}(0) = \int_0^1 (1-r^2)^\a
 \[
 \rho(\lambda) := \max_{r \in (0,1)} 2(1-r)r^{\lambda - 1} = \frac{2(\lambda-1)^{\lambda-1}}{\lambda^\lambda},
 \]
-attained at $r_0 = \frac{\lambda-1}{\lambda}$. Differentiating $\ln\rho(\lambda) = \ln 2 + (\lambda-1)\ln(\lambda-1) - \lambda\ln\lambda$ gives $(\ln\rho)'(\lambda) = \ln\!\left(\frac{\lambda-1}{\lambda}\right) < 0$ on $(1,\infty)$, with $\lim_{\lambda \to 1^+} \rho(\lambda) = 2 > 1$ and $\rho(\frac{3}{2}) = \sqrt{\frac{8}{27}} < 1$. Hence $\rho(\lambda) = 1$ has a unique solution $\lambda_c \in (1, \frac{3}{2})$, equivalently $2(\lambda_c - 1)^{\lambda_c - 1} = \lambda_c^{\lambda_c}$. Exact integer powering certifies $6469^{6469} < 2^{5000} \cdot 1469^{1469} \cdot 5000^{5000}$ and $2^{10000}\cdot 2939^{2939}\cdot 10000^{10000} < 12939^{12939}$, proving $\frac{12938}{10000} < \lambda_c < \frac{12939}{10000}$ (and Lean~4 proves $\frac{75}{58} < \lambda_c < \frac{22}{17}$ via \texttt{lambda\_c\_lower\_bracket\_75\_58} and \texttt{lambda\_c\_upper\_bracket\_22\_17}).
+attained at $r_0 = \frac{\lambda-1}{\lambda}$. Differentiating $\ln\rho(\lambda) = \ln 2 + (\lambda-1)\ln(\lambda-1) - \lambda\ln\lambda$ gives $(\ln\rho)'(\lambda) = \ln\!\left(\frac{\lambda-1}{\lambda}\right) < 0$ on $(1,\infty)$, with $\lim_{\lambda \to 1^+} \rho(\lambda) = 2 > 1$ and $\rho(\frac{3}{2}) = \frac{2(1/2)^{1/2}}{(3/2)^{3/2}} = \sqrt{\frac{16}{27}} < 1$. Hence $\rho(\lambda) = 1$ has a unique solution $\lambda_c \in (1, \frac{3}{2})$, equivalently $2(\lambda_c - 1)^{\lambda_c - 1} = \lambda_c^{\lambda_c}$. Exact integer powering certifies $6469^{6469} < 2^{5000} \cdot 1469^{1469} \cdot 5000^{5000}$ and $2^{10000}\cdot 2939^{2939}\cdot 10000^{10000} < 12939^{12939}$, proving $\frac{12938}{10000} < \lambda_c < \frac{12939}{10000}$ (and Lean~4 proves $\frac{75}{58} < \lambda_c < \frac{22}{17}$ via \texttt{lambda\_c\_lower\_bracket\_75\_58} and \texttt{lambda\_c\_upper\_bracket\_22\_17}).
 
-For $\lambda \in (1, \lambda_c)$, $\rho(\lambda) > 1$, so restricting the integral to $[r_0 - \eta, r_0 + \eta]$ yields $\int_0^1 (1-r^2)^\alpha r G_{\lambda\alpha,\alpha}(r)\,dr \ge c\,\alpha^{-2}\rho(\lambda)^\alpha \to +\infty$ exponentially, while $\frac{T(\theta)}{2(\alpha+1)} = O(\alpha^{-1})$; thus $\Psi_{\lambda\alpha,\alpha}(0) \to +\infty$ exponentially. Conversely, for $\lambda > \lambda_c$, $\rho(\lambda) < 1$, and $(1-r^2)^\alpha r G_{\lambda\alpha,\alpha}(r) \le T(\theta)\,r^{-3}\rho(\lambda)^\alpha$ on $[r_{\min}, 1)$ (plus a negligible $O(\alpha^{-2}\rho(\lambda)^{\alpha/2})$ stub near $r=0$), so the positive integral is $O(\rho(\lambda)^\alpha) \ll \frac{T(\theta)}{2(\alpha+1)} \asymp \alpha^{-1}$, giving $\Psi_{\lambda\alpha,\alpha}(0) < 0$ for all large $\alpha$. Finally, for the finite witness $(\alpha, p) = (7, \frac{19}{2})$ ($\theta = \frac{18}{19}$), our pure-integer outward-rounded verifier computes a rigorous lower bound on $\int_0^1 (1-r^2)^7 r G_{19/2,7}(r)\,dr$ over $200$ radial bins and subtracts a rigorous upper bound on $\frac{1}{16}T(\frac{18}{19})$, certifying $\Psi_{19/2,7}(0) > \frac{280263010218}{10^{12}} > 0.2802 > 0$.
+For $\lambda \in (1, \lambda_c)$, $\rho(\lambda) > 1$, so restricting the integral to $[r_0 - \eta, r_0 + \eta]$ yields $\int_0^1 (1-r^2)^\alpha r G_{\lambda\alpha,\alpha}(r)\,dr \ge c\,\alpha^{-2}\rho(\lambda)^\alpha \to +\infty$ exponentially, while $\frac{T(\theta)}{2(\alpha+1)} = O(\alpha^{-1})$; thus $\Psi_{\lambda\alpha,\alpha}(0) \to +\infty$ exponentially. Conversely, for $\lambda > \lambda_c$, $\rho(\lambda) < 1$, and $(1-r^2)^\alpha r G_{\lambda\alpha,\alpha}(r) \le T(\theta)\,r^{-3}\rho(\lambda)^\alpha$ on $[r_{\min}, 1)$ (plus a negligible $O(\alpha^{-2}\rho(\lambda)^{\alpha/2})$ stub near $r=0$), so the positive integral is $O(\rho(\lambda)^\alpha) \ll \frac{T(\theta)}{2(\alpha+1)} \asymp \alpha^{-1}$, giving $\Psi_{\lambda\alpha,\alpha}(0) < 0$ for all large $\alpha$. Finally, for the finite witness $(\alpha, p) = (7, \frac{19}{2})$ ($\theta = \frac{18}{19}$, $\delta = \frac{1}{2}$), using monotonicity $I(r) \ge I(r_j)$ and $(1-r)^7 \ge (1-r_{j+1})^7$ on each of $M = 200$ uniform radial bins $[r_j, r_{j+1}] = [\frac{j}{200}, \frac{j+1}{200}]$ ($1 \le j \le 198$) together with the exact integral $\int_{r_j}^{r_{j+1}} r^{-1/2}\,dr = 2(\sqrt{r_{j+1}} - \sqrt{r_j})$ and the lower $w$-grid enclosure $\underline{I}(r_j) := \sum_{w_{i+1} < A(r_j)} \frac{(1 - w_{i+1}/A(r_j))^7}{1+w_{i+1}}\frac{w_{i+1}^{\theta_i^-} - w_i^{\theta_i^-}}{\theta_i^-}$, our pure-integer outward-rounded verifier computes
+\[
+\Psi_{19/2,7}(0) \ge 2^7 \sum_{j=1}^{198} (1 - r_{j+1})^7 \cdot 2\big(\sqrt{r_{j+1}} - \sqrt{r_j}\big)\,\underline{I}(r_j) - \frac{\overline{T}(18/19)}{16} > \frac{280263010218}{10^{12}} > 0.2802 > 0.
+\]
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:4}(c)]
 Consider replacing the concavity inequality $K^{1/p} \le \frac{1}{p} J^{\frac{1}{p}-1} K + (1-\frac{1}{p}) J^{1/p}$ in Proposition~\ref{prop:reduction} by H\"older's inequality with an arbitrary positive weight $h(t)$ normalized by $\int_0^1 h(t)\,d\mu(t) = \int_0^1 d\mu(t) = T(\theta)$:
-\[
+\begin{align*}
 \int_0^1 K_{p,\alpha}(t)^{1/p}\,d\mu(t)
-= \int_0^1 \big(h(t)^{-\frac{p-1}{p}} K_{p,\alpha}(t)^{1/p}\big)\,h(t)^{\frac{p-1}{p}}\,d\mu(t)
-\le \left(\int_0^1 h(t)^{-(p-1)} K_{p,\alpha}(t)\,d\mu(t)\right)^{1/p} T(\theta)^{1 - \frac{1}{p}}.
-\]
+&= \int_0^1 \big(h(t)^{-\frac{p-1}{p}} K_{p,\alpha}(t)^{1/p}\big)\,h(t)^{\frac{p-1}{p}}\,d\mu(t) \\
+&\le \left(\int_0^1 h(t)^{-(p-1)} K_{p,\alpha}(t)\,d\mu(t)\right)^{1/p} T(\theta)^{1 - \frac{1}{p}}.
+\end{align*}
 Interchanging integrals produces the weighted radial kernel $G_{p,\alpha}^{(h)}(r)$ whose boundary limit as $r \to 1^-$ is $\lim_{r \to 1^-} G_{p,\alpha}^{(h)}(r) = \int_0^1 h(t)^{-(p-1)}\,d\mu(t)$, yielding the boundary defect $F_h(1) = \int_0^1 \big(h(t)^{-(p-1)} - 1\big)\,d\mu(t)$. Since $p > 2$, the function $\varphi(x) := x^{-(p-1)}$ is strictly convex on $(0,\infty)$ ($\varphi''(x) = p(p-1)x^{-(p+1)} > 0$; the exact integer-$p$ algebraic factorization $1 + m x^{m+1} - (m+1)x^m = (x-1)^2\sum_{j=0}^{m-1}(j+1)x^j > 0$ for $x \ne 1$ is verified in Lean~4 as \texttt{jensen\_strict\_for\_nonunit}). Applying Jensen's inequality with the probability measure $d\nu := d\mu / T(\theta)$ gives
 \[
 \frac{1}{T(\theta)} \int_0^1 h(t)^{-(p-1)}\,d\mu(t) \ge \left(\frac{1}{T(\theta)}\int_0^1 h(t)\,d\mu(t)\right)^{-(p-1)} = 1,
@@ -639,8 +680,8 @@ with strict inequality unless $h \equiv 1$ almost everywhere. Thus $F_h(1) > 0$ 
 
 All structural algebraic identities, monotonicity lemmas, discrete Abel summation, Jensen convexity factorizations, and rational interval enclosures in this paper are independently machine-verified in two complementary layers at \url{https://github.com/lluiseriksson/karapetrovic-hilbert-bergman}:
 \begin{enumerate}[label=(\arabic*),leftmargin=2em]
-\item \textbf{Standalone Pure-\texttt{Init} Lean~4.36.0 (\texttt{lean/KarapetrovicHilbertBergman.lean}, \texttt{AuditAxioms.lean}):} $31$ kernel-verified theorems with zero external library dependencies, zero \texttt{sorryAx}, zero \texttt{ofReduceBool} (\texttt{native\_decide}), and zero \texttt{trustCompiler}, covering: M\"obius--Fubini and $(w,u)$ endpoint cancellations ($6$ theorems); Rational--Euler log-derivative, all-$k$ partial-fraction recurrence, AM--GM base case, global $n \ge 3$ Taylor tail non-positivity, and quadratic peak completion ($12$ theorems); arbitrary-length discrete Hardy--Abel summation-by-parts and wrapping-free $(\alpha,\delta)$ exponent and kernel monotonicity ($7$ theorems); and all-$m$ Jensen polynomial factorization, $\frac{75}{58} < \lambda_c < \frac{22}{17}$, and $5 \times 47 = 235$ ($6$ theorems).
-\item \textbf{AST-Audited Zero-Float Pure-Integer Certifier (\texttt{python/verify\_m19\_zero\_float.py}, \texttt{test\_m19\_cert.py}):} Strictly audited via Python's \texttt{ast} module for zero floating-point literals, zero \texttt{/} true-division operators, and zero floating-point library imports; certifies Theorem~\ref{thm:3}'s uniform margin $\delta_0(\alpha) > 10^{-3}$ on $[0,5]$, the $5$-digit bracket $\frac{12938}{10000} < \lambda_c < \frac{12939}{10000}$, the finite witness $\Psi_{19/2,7}(0) > 0.280263 > 0$, and the complete $492$-box cover of Theorem~\ref{thm:2}(b).
+\item \textbf{Standalone Pure-\texttt{Init} Lean~4.36.0} (\texttt{lean/KarapetrovicHilbertBergman.lean} and \texttt{AuditAxioms.lean}): $31$ kernel-verified theorems with zero external library dependencies, zero \texttt{sorryAx}, zero \texttt{ofReduceBool} (\texttt{native\_decide}), and zero \texttt{trustCompiler}, covering: M\"obius--Fubini and $(w,u)$ endpoint cancellations ($6$ theorems); Rational--Euler log-derivative, all-$k$ partial-fraction recurrence, AM--GM base case, global $n \ge 3$ Taylor tail non-positivity, and quadratic peak completion ($12$ theorems); arbitrary-length discrete Hardy--Abel summation-by-parts and wrapping-free $(\alpha,\delta)$ exponent and kernel monotonicity ($7$ theorems); and all-$m$ Jensen polynomial factorization, $\frac{75}{58} < \lambda_c < \frac{22}{17}$, and $5 \times 47 = 235$ ($6$ theorems).
+\item \textbf{AST-Audited Zero-Float Pure-Integer Certifier} (\texttt{python/verify\_m19\_zero\_float.py} and \texttt{test\_m19\_cert.py}): Strictly audited via Python's \texttt{ast} module for zero floating-point literals, zero \texttt{/} true-division operators, and zero floating-point library imports; certifies Theorem~\ref{thm:3}'s uniform margin $\delta_0(\alpha) > 10^{-3}$ on $[0,5]$, the $5$-digit bracket $\frac{12938}{10000} < \lambda_c < \frac{12939}{10000}$, the finite witness $\Psi_{19/2,7}(0) > 0.280263 > 0$, and the complete $492$-box cover of Theorem~\ref{thm:2}(b).
 \end{enumerate}
 
 We conclude with three concrete open problems suggested directly by Theorem~\ref{thm:4}:
